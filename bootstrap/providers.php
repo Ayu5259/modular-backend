@@ -2,5 +2,5 @@
 
 return [
     App\Providers\AppServiceProvider::class,
-    App\Providers\FortifyserviceProvider::class,
+    App\Providers\FortifyServiceProvider::class,
 ];

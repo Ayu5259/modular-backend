@@ -2,17 +2,14 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome'); // صفحه عمومی
+Route::view('/', function () {
+    return 'Home Page';
+})->name('home');
 
-// هرچی اینجاست فقط برای کاربر لاگین‌شده بازه
-Route::middleware(['auth'])->group(function () {
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
-});
+Route::get('/search', function (string $query) {
+    return "Search results for: " . $query;
+})->name('search');
 
-Route::post('/tokens/create', function (\Illuminate\Http\Request $request) {
-    $token = $request->user()->createToken(
-        $request->input('token_name', 'personal')
-    )->plainTextToken;
-
-    return back()->with('token', $token);
-})->middleware('auth')->name('tokens.create');
+Route::get('/posts', function () {
+    return "List of posts";
+})->name('posts.index');

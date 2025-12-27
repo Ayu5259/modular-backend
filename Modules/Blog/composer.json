@@ -1,0 +1,13 @@
+{
+  "name": "modules/blog",
+  "description": "Blog module",
+  "type": "laravel-module",
+  "license": "proprietary",
+  "autoload": {
+    "psr-4": {
+      "Modules\\Blog\\": "app/"
+    }
+  },
+  "extra": {},
+  "require": {}
+}

@@ -13,7 +13,10 @@
         "laravel/fortify": "^1.25",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.2",
-        "laravel/tinker": "^2.10.1"
+        "laravel/tinker": "^2.10.1",
+        "nesbot/carbon": "^3.10",
+        "nwidart/laravel-modules": "^12.0",
+        "queracollege/string-utils": "^1.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -25,13 +28,17 @@
         "pestphp/pest": "^4.1",
         "pestphp/pest-plugin-laravel": "^4.0"
     },
-    "autoload": {
+
+        "autoload": {
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
+            "Database\\Seeders\\": "database/seeders/",
+            "Modules\\": "Modules/",
+            "Modules\\Blog\\": "Modules/Blog/app/"
         }
-    },
+        },
+
     "autoload-dev": {
         "psr-4": {
             "Tests\\": "tests/"
@@ -73,7 +80,8 @@
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,
-            "php-http/discovery": true
+            "php-http/discovery": true,
+            "wikimedia/composer-merge-plugin": true
         }
     },
     "minimum-stability": "stable",
